@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emma Scott Aesthetics | Whitchurch and Wrexham</title>
+<meta name="description" content="Emma Scott Aesthetics. Advanced skin and laser treatments in a private countryside clinic between Whitchurch and Wrexham. Every journey starts with a personal consultation.">
+<meta property="og:title" content="Emma Scott Aesthetics">
+<meta property="og:description" content="Natural results. Still you. A private countryside aesthetics clinic between Whitchurch and Wrexham.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e2b25">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e2b25'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23c9a86a' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1e2b25;
+  --pine-2:#27392f;
+  --cream:#f6f1e7;
+  --cream-2:#efe7d8;
+  --sage:#9db4a0;
+  --gold:#c9a86a;
+  --ink:#22302a;
+  --muted:#5c6a62;
+  --line:rgba(30,43,37,.16);
+  --radius:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html:focus-within{scroll-behavior:smooth}
+body{
+  font-family:"Manrope",system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- fixed chrome ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,44px);
+  pointer-events:none;
+}
+.wordmark{
+  font-family:"Fraunces",Georgia,serif;font-weight:500;
+  font-size:clamp(17px,2vw,21px);letter-spacing:.02em;color:var(--cream);
+  mix-blend-mode:difference;pointer-events:auto;text-decoration:none;
+}
+.wordmark em{font-style:italic;color:var(--gold)}
+.counter{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:15px;color:var(--cream);mix-blend-mode:difference;letter-spacing:.06em;
+}
+.dots{
+  position:fixed;right:clamp(12px,2.4vw,26px);top:50%;transform:translateY(-50%);
+  z-index:40;display:flex;flex-direction:column;gap:10px;
+}
+.dots button{
+  width:26px;height:26px;border-radius:50%;border:0;background:transparent;cursor:pointer;
+  display:grid;place-items:center;padding:0;
+}
+.dots button span{
+  width:7px;height:7px;border-radius:50%;background:rgba(128,140,132,.65);
+  transition:transform .3s ease-out,background-color .3s ease-out;
+}
+.dots button[aria-current="true"] span{background:var(--gold);transform:scale(1.55)}
+.dots button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- slides ---------- */
+.slide{
+  position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;isolation:isolate;
+}
+.slide .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.slide .bg img{
+  width:100%;height:100%;object-fit:cover;
+  outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;
+}
+.slide.active .bg img{animation:kenburns 16s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
+.slide .veil{position:absolute;inset:0;z-index:-1}
+.slide .inner{
+  width:min(1180px,100%);margin:0 auto;
+  padding:clamp(84px,12vh,120px) clamp(20px,5vw,56px) clamp(40px,7vh,64px);
+}
+.kicker{
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(46px,8.5vw,104px)}
+h2{font-size:clamp(38px,6.4vw,76px)}
+h1 em,h2 em{font-style:italic;font-weight:300}
+.lede{margin-top:20px;font-size:clamp(16px,1.6vw,19px);line-height:1.65;max-width:52ch;font-weight:500}
+.note{margin-top:14px;font-size:14px;line-height:1.6;opacity:.85;max-width:52ch}
+
+/* JS-only initial reveal states (better-motion: hidden state set by JS, never in CSS base) */
+.js .rise{transition:opacity .7s ease-out,transform .7s ease-out}
+.js .slide:not(.active) .rise{opacity:0;transform:translateY(26px)}
+.js .slide.active .rise{opacity:1;transform:translateY(0)}
+.js .slide.active .rise.d1{transition-delay:.1s}
+.js .slide.active .rise.d2{transition-delay:.2s}
+
+/* dark photo slides */
+.photo{color:var(--cream)}
+.photo .veil{background:linear-gradient(180deg,rgba(20,30,25,.18) 0%,rgba(20,30,25,.06) 38%,rgba(20,30,25,.72) 100%)}
+.photo .kicker{color:var(--gold)}
+
+/* light editorial slides */
+.light{background:var(--cream);color:var(--ink);justify-content:center}
+.light.alt{background:var(--cream-2)}
+.light .kicker{color:#8a6d3b}
+.light .inner{padding-top:clamp(70px,10vh,100px)}
+.bigword{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:clamp(20px,2.6vw,30px);color:var(--muted);margin-top:22px;max-width:34ch;line-height:1.45;
+}
+.facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{
+  list-style:none;font-size:13.5px;font-weight:600;letter-spacing:.02em;
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.45);
+}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.split .photo-card{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 48px rgba(30,43,37,.18);border:1px solid transparent}
+.split .photo-card img{width:100%;height:min(58svh,520px);object-fit:cover}
+.slide.active .photo-card img{animation:kenburns 18s ease-in-out infinite alternate}
+
+/* cover */
+.cover{justify-content:flex-end}
+.cover .badge{
+  display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  background:rgba(246,241,231,.12);border:1px solid rgba(246,241,231,.35);
+  backdrop-filter:blur(6px);border-radius:999px;padding:10px 18px;
+  font-size:13.5px;font-weight:600;letter-spacing:.03em;color:var(--cream);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cover .badge b{color:var(--gold);font-weight:700}
+.scrolldown{
+  margin-top:34px;display:inline-flex;align-items:center;gap:12px;
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);
+  background:none;border:0;cursor:pointer;font-family:inherit;padding:6px 0;
+}
+.scrolldown .arr{animation:bob 2.2s ease-in-out infinite;font-size:16px;letter-spacing:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* buttons */
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;
+  background:var(--pine);color:var(--cream);border:1px solid transparent;
+  font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.02em;
+  padding:16px 30px;border-radius:999px;cursor:pointer;text-decoration:none;
+  transition:transform .15s ease-out,background-color .25s ease-out;
+  box-shadow:0 1px 2px rgba(30,43,37,.18),0 10px 24px rgba(30,43,37,.16);
+}
+.btn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);animation:shine 4.6s ease-in-out infinite;
+}
+@keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
+.btn.gold{background:var(--gold);color:var(--pine)}
+@media (hover:hover){.btn:hover{background:var(--pine-2)}.btn.gold:hover{background:#d8ba7f}}
+.btn:not(:disabled):active{transform:scale(.96)}
+.btn.light{background:var(--cream);color:var(--pine)}
+@media (hover:hover){.btn.light:hover{background:#fff}}
+
+/* booking chapter */
+.book{background:var(--pine);color:var(--cream);justify-content:center}
+.book .kicker{color:var(--gold)}
+.book .inner{padding-top:clamp(70px,9vh,96px)}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4.5vw,60px);align-items:start;margin-top:8px}
+.book p.side{font-size:16px;line-height:1.7;color:#d9ded6;max-width:38ch;margin-top:18px}
+.book p.side b{color:var(--cream)}
+form{display:grid;gap:14px}
+label{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:7px}
+input,select{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  background:var(--cream);border:1px solid rgba(0,0,0,.25);border-radius:14px;
+  padding:14px 16px;appearance:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231e2b25' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:13.5px;line-height:1.6;color:#c3ccc2}
+.err{display:none;font-size:14px;color:#f0b9a8;font-weight:600}
+.confirm{display:none;text-align:left}
+.confirm .ref{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:clamp(30px,4vw,44px);color:var(--gold);margin:10px 0 14px;
+}
+.confirm p{line-height:1.7;color:#d9ded6;max-width:46ch}
+.confirm .btn{margin-top:22px}
+.foot-credit{margin-top:34px;font-size:13px;color:#93a295;letter-spacing:.02em}
+
+/* setting slide */
+.meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;font-size:15px;font-weight:600}
+.meta span{display:flex;gap:9px;align-items:baseline}
+.meta i{font-style:normal;color:#8a6d3b;font-family:"Fraunces",Georgia,serif}
+
+@media (max-width:820px){
+  .split,.book-grid{grid-template-columns:1fr}
+  .split .photo-card img{height:34svh}
+  .row2{grid-template-columns:1fr}
+  .dots{right:8px}
+  .dots button{width:22px;height:22px}
+  .book p.side{max-width:52ch}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .slide.active .bg img,.slide.active .photo-card img,.cover .badge,.scrolldown .arr,.btn::after{animation:none}
+  .js .rise{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="#cover">Emma Scott <em>Aesthetics</em></a>
+  <div class="counter" id="counter" aria-hidden="true">01 / 09</div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
+
+<main id="deck">
+
+  <!-- 01 Cover -->
+  <section class="slide photo cover active" id="cover" data-title="Welcome">
+    <div class="bg"><img src="https://www.emmascottaesthetics.co.uk/__l5e/assets-v1/cf956334-7e32-4e4d-8cd4-01276ff8c104/emma-client-mirror.jpg" alt="Emma Scott in her treatment room"></div>
+    <div class="veil"></div>
+    <div class="inner">
+      <p class="kicker rise">Whitchurch and Wrexham</p>
+      <h1 class="rise d1">Natural results.<br><em>Still you.</em></h1>
+      <p class="lede rise d2">Thoughtful, personalised aesthetics, skin and laser treatments from a private countryside clinic. Every journey starts with a personal consultation.</p>
+      <div class="rise d2"><span class="badge"><b>UK Top 50 Winner</b> Best for Aesthetics, Hair and Beauty Awards 2025</span></div>
+      <br>
+      <button class="scrolldown" data-goto="1" type="button">Begin the lookbook <span class="arr">&#8595;</span></button>
+    </div>
+  </section>
+
+  <!-- 02 Meet Emma -->
+  <section class="slide light" data-title="Meet Emma">
+    <div class="inner">
+      <div class="split">
+        <div>
+          <p class="kicker rise">Chapter two · Your practitioner</p>
+          <h2 class="rise d1">Hello, I am <em>Emma.</em></h2>
+          <p class="lede rise d2">In healthcare since qualifying as a dental nurse in 2006, Emma has built her aesthetics training step by step ever since. Good aesthetics means looking well rested and confident, never done.</p>
+          <ul class="facts rise d2">
+            <li>Qualified dental nurse</li>
+            <li>QUALIFI Level 5 Aesthetics Practitioner</li>
+            <li>QUALIFI Level 4 Laser and Blemish Removal</li>
+          </ul>
+        </div>
+        <figure class="photo-card rise d1">
+          <img src="https://www.emmascottaesthetics.co.uk/assets/master-clinic-scene-BwRVklj5.png" alt="Emma Scott standing in her clinic">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Anti-wrinkle -->
+  <section class="slide photo" data-title="Anti-Wrinkle Injections">
+    <div class="bg"><img src="https://www.emmascottaesthetics.co.uk/assets/hero-background-w2-Ic3KU.jpg" alt="Inside the Emma Scott Aesthetics clinic"></div>
+    <div class="veil"></div>
+    <div class="inner">
+      <p class="kicker rise">Chapter three · Refresh</p>
+      <h2 class="rise d1">Anti-Wrinkle <em>Injections</em></h2>
+      <p class="lede rise d2">For forehead lines, frown lines and crow's feet, planned with you at consultation and kept subtle by design.</p>
+      <p class="note rise d2">Treatment only goes ahead after a personal consultation and a full medical and skin assessment.</p>
+    </div>
+  </section>
+
+  <!-- 04 Fillers -->
+  <section class="slide light alt" data-title="Dermal Fillers">
+    <div class="inner">
+      <p class="kicker rise">Chapter four · Balance</p>
+      <h2 class="rise">Dermal <em>Fillers</em></h2>
+      <p class="bigword rise d1">Gradual, balanced changes that respect your features, across lips, cheeks, jawline and chin.</p>
+      <ul class="facts rise d2">
+        <li>Lips</li><li>Cheeks</li><li>Jawline</li><li>Chin</li><li>Advanced areas at consultation</li>
+      </ul>
+      <p class="note rise d2" style="color:var(--muted)">Emma trained in advanced fillers, including cheek, jaw, chin, tear trough and nose, with a dedicated lip masterclass.</p>
+    </div>
+  </section>
+
+  <!-- 05 CO2 Laser -->
+  <section class="slide photo" data-title="CO2 Laser Resurfacing">
+    <div class="bg"><img src="https://www.emmascottaesthetics.co.uk/__l5e/assets-v1/cf956334-7e32-4e4d-8cd4-01276ff8c104/emma-client-mirror.jpg" alt="Emma Scott in her treatment room"></div>
+    <div class="veil"></div>
+    <div class="inner">
+      <p class="kicker rise">Chapter five · Skin</p>
+      <h2 class="rise d1">CO2 Fractional <em>Laser Resurfacing</em></h2>
+      <p class="lede rise d2">Advanced laser work for skin texture and tone, with a clear written plan after your consultation and patch test.</p>
+      <p class="note rise d2">Individual results vary. Your plan, and what to realistically expect, is talked through in plain English before anything is booked.</p>
+    </div>
+  </section>
+
+  <!-- 06 Skin programme -->
+  <section class="slide light" data-title="Skin Health">
+    <div class="inner">
+      <p class="kicker rise">Chapter six · Skin health</p>
+      <h2 class="rise">Skin, <em>Planned Properly</em></h2>
+      <p class="bigword rise d1">A personal plan built at consultation, honest advice, and aftercare you can rely on.</p>
+      <ul class="facts rise d2">
+        <li>RF Microneedling</li><li>Microneedling</li><li>Chemical Peels</li>
+        <li>Skin Boosters</li><li>Polynucleotides</li><li>Skin Rejuvenation</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 Laser hair + blemish -->
+  <section class="slide photo" data-title="Laser Hair and Blemish Removal">
+    <div class="bg"><img src="https://www.emmascottaesthetics.co.uk/assets/master-clinic-scene-BwRVklj5.png" alt="Emma Scott in the clinic treatment room"></div>
+    <div class="veil"></div>
+    <div class="inner">
+      <p class="kicker rise">Chapter seven · Laser</p>
+      <h2 class="rise d1">Laser Hair Removal and <em>Blemish Removal</em></h2>
+      <p class="lede rise d2">Qualified to QUALIFI Level 4 in laser and blemish removal, with suitability assessed at consultation first.</p>
+    </div>
+  </section>
+
+  <!-- 08 Setting -->
+  <section class="slide light alt" data-title="The Clinic">
+    <div class="inner">
+      <p class="kicker rise">Chapter eight · The setting</p>
+      <h2 class="rise">A private <em>countryside</em> clinic.</h2>
+      <p class="lede rise d1">Just outside Whitchurch, on the Shropshire and Wales border, with a second location in Wrexham. One practitioner, one client at a time, and free parking at the door.</p>
+      <div class="meta rise d2">
+        <span><i>Hours</i> Tue, Thu, Fri and Sat, 10am to 6pm</span>
+        <span><i>Phone</i> 07712 596301</span>
+        <span><i>Email</i> info@emmascottaesthetics.co.uk</span>
+      </div>
+      <p class="note rise d2" style="color:var(--muted)">Also recognised as a Hair and Beauty Awards Gold Finalist in 2025 and Best Newcomer Finalist at the TLA in 2024. Titles shown exactly as awarded.</p>
+    </div>
+  </section>
+
+  <!-- 09 Booking -->
+  <section class="slide book" id="book" data-title="Request a Consultation">
+    <div class="inner">
+      <p class="kicker rise">Final chapter · Booking</p>
+      <h2 class="rise d1">Begin with a <em>conversation.</em></h2>
+      <div class="book-grid">
+        <div class="rise d2">
+          <p class="side">Every journey starts with a personal consultation. <b>Bookings are requests.</b> Emma confirms your appointment before requesting the <b>£25 deposit</b>. There is no pressure to go ahead.</p>
+          <p class="side">Prefer to write first? Email info@emmascottaesthetics.co.uk or call 07712 596301.</p>
+        </div>
+        <div class="rise d2">
+          <form id="bookForm" novalidate>
+            <div>
+              <label for="f-treatment">Treatment</label>
+              <select id="f-treatment" required>
+                <option value="">Choose a treatment</option>
+                <option>Personal Consultation</option>
+                <option>Anti-Wrinkle Injections</option>
+                <option>Dermal Fillers</option>
+                <option>CO2 Fractional Laser Resurfacing</option>
+                <option>RF Microneedling</option>
+                <option>Microneedling</option>
+                <option>Chemical Peels</option>
+                <option>Skin Boosters</option>
+                <option>Polynucleotides</option>
+                <option>Laser Hair Removal</option>
+                <option>Skin Blemish Removal</option>
+                <option>Not sure yet, I would like advice</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-location">Location</label>
+              <select id="f-location" required>
+                <option value="">Choose a location</option>
+                <option>Whitchurch</option>
+                <option>Wrexham</option>
+              </select>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="f-name">Your name</label>
+                <input id="f-name" type="text" autocomplete="name" placeholder="Full name" required>
+              </div>
+              <div>
+                <label for="f-phone">Phone</label>
+                <input id="f-phone" type="tel" autocomplete="tel" placeholder="07..." required>
+              </div>
+            </div>
+            <div>
+              <label for="f-date">Preferred date</label>
+              <input id="f-date" type="date" required>
+            </div>
+            <p class="err" id="formErr">Please complete every field so Emma has what she needs to confirm your request.</p>
+            <button class="btn gold" type="submit">Request my consultation</button>
+            <p class="form-note">Submitting opens a prefilled email to the clinic with your request and its reference. Nothing is confirmed until Emma replies.</p>
+          </form>
+          <div class="confirm" id="confirmBox" role="status">
+            <p class="kicker" style="color:var(--gold)">Request ready</p>
+            <div class="ref" id="refOut">ESA-0000</div>
+            <p id="confirmText">Your email app should now be open with your consultation request addressed to Emma Scott Aesthetics. Send it, and Emma will confirm your appointment before requesting the £25 deposit.</p>
+            <a class="btn light" id="againLink" href="#">Open the email again</a>
+          </div>
+        </div>
+      </div>
+      <p class="foot-credit">Sample website built by Villesage</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsNav = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var total = slides.length;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to chapter ' + (i + 1) + ': ' + (s.getAttribute('data-title') || ''));
+    b.innerHTML = '<span></span>';
+    b.addEventListener('click', function(){ goTo(i); });
+    dotsNav.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsNav.children);
+  var current = 0;
+
+  function setActive(i){
+    current = i;
+    slides.forEach(function(s, j){ s.classList.toggle('active', j === i); });
+    dots.forEach(function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    counter.textContent = pad(i + 1) + ' / ' + pad(total);
+  }
+  function goTo(i){
+    i = Math.max(0, Math.min(total - 1, i));
+    slides[i].scrollIntoView({behavior: 'smooth', block: 'start'});
+    setActive(i);
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) setActive(slides.indexOf(e.target));
+    });
+  }, {threshold: 0.55});
+  slides.forEach(function(s){ io.observe(s); });
+
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){ goTo(parseInt(el.getAttribute('data-goto'), 10)); });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.matches('input, select, textarea')) return;
+    if (['ArrowDown','PageDown',' '].indexOf(e.key) !== -1){ e.preventDefault(); goTo(current + 1); }
+    else if (['ArrowUp','PageUp'].indexOf(e.key) !== -1){ e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home'){ e.preventDefault(); goTo(0); }
+    else if (e.key === 'End'){ e.preventDefault(); goTo(total - 1); }
+  });
+
+  /* booking flow */
+  var form = document.getElementById('bookForm');
+  var err = document.getElementById('formErr');
+  var dateInput = document.getElementById('f-date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+  var lastMailto = '';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var treatment = document.getElementById('f-treatment').value;
+    var location = document.getElementById('f-location').value;
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var date = dateInput.value;
+    if (!treatment || !location || !name || !phone || !date){
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    var ref = 'ESA-' + Math.floor(1000 + Math.random() * 9000);
+    var prettyDate = new Date(date + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    var subject = 'Consultation request ' + ref + ' · ' + treatment + ' · ' + location;
+    var body = [
+      'Hello Emma,',
+      '',
+      'I would like to request a consultation.',
+      '',
+      'Reference: ' + ref,
+      'Treatment: ' + treatment,
+      'Location: ' + location,
+      'Name: ' + name,
+      'Phone: ' + phone,
+      'Preferred date: ' + prettyDate,
+      '',
+      'I understand bookings are requests, and that you will confirm my appointment before requesting the £25 deposit.',
+      '',
+      'Thank you.'
+    ].join('\n');
+    lastMailto = 'mailto:info@emmascottaesthetics.co.uk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('refOut').textContent = ref;
+    document.getElementById('againLink').href = lastMailto;
+    form.style.display = 'none';
+    document.getElementById('confirmBox').style.display = 'block';
+    window.location.href = lastMailto;
+  });
+
+  setActive(0);
+})();
+</script>
+</body>
+</html>
